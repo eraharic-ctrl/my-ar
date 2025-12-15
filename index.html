@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacker AR Filter</title>
+    <script src="https://cdn.jsdelivr.net/npm/deepar@5.4.0/js/deepar.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #000;
+            overflow: hidden;
+        }
+        #deepar-canvas {
+            width: 100vw;
+            height: 100vh;
+        }
+        #loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #0f0;
+            font-family: monospace;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div id="loading">Loading Hacker Filter...</div>
+    <canvas id="deepar-canvas"></canvas>
+    
+    <script>
+        async function initDeepAR() {
+            try {
+                const deepAR = await deepar.initialize({
+                    licenseKey: '7dc641dd04cb93d088779bf5a50b98065051459aa1ea97bd58a382dc9aad3ac7fa6ed334c84ebb39',
+                    canvas: document.getElementById('deepar-canvas'),
+                    additionalOptions: {
+                        cameraConfig: {
+                            facingMode: 'user'
+                        }
+                    }
+                });
+                
+                // Filter load করো
+                await deepAR.switchEffect('https://github.com/eraharic-ctrl/eraharic-ctrl.github.io/releases/download/v1.0/hacker.deepar');
+                
+                // Loading text সরাও
+                document.getElementById('loading').style.display = 'none';
+                
+                console.log('Filter loaded!');
+                
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loading').textContent = 'Error: ' + error.message;
+            }
+        }
+        
+        initDeepAR();
+    </script>
+</body>
+</html>
